@@ -217,3 +217,10 @@ def test_render_meta():
 
     text = render("foo[@click=(1, 2, 3)]bar[/]baz")
     assert text.get_style_at_offset(console, 3).meta == {"@click": (1, 2, 3)}
+
+
+def test_emoji_variant_with_markup_tags():
+    plain = render(":warning:", emoji_variant="emoji").plain
+    tagged = render("[bold]:warning:[/bold]", emoji_variant="emoji").plain
+    assert tagged == plain
+    assert tagged == "\u26a0\ufe0f"
